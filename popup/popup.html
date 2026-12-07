@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>企业快查</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>企业快查</h1>
+      <p class="sub">招聘页选中公司名 → 右键跳转天眼查 → 右上角浮层提示该重点核对哪些指标</p>
+    </header>
+
+    <section class="howto">
+      <ol>
+        <li>打开 BOSS直聘 / 智联招聘 / 猎聘 的职位页</li>
+        <li>用鼠标选中页面上的<strong>公司名称</strong></li>
+        <li>右键 →「企业快查：查询 xx」</li>
+        <li>自动跳到天眼查，详情页右上角弹出核对清单（实缴资本/参保/劳动争议等）</li>
+      </ol>
+    </section>
+
+    <section class="recent">
+      <div class="recent-head">
+        <h2>最近查询</h2>
+        <button id="clear" class="btn-ghost" title="清空最近记录">清空</button>
+      </div>
+      <ul id="recent-list">
+        <li class="empty">暂无记录</li>
+      </ul>
+    </section>
+
+    <footer>
+      本插件仅做「复制+搜索」的替代跳转，所有信息来自天眼查当前页面，不修改任何站点数据。
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

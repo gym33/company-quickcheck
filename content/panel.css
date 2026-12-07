@@ -1,0 +1,259 @@
+/* content/panel.css —— v1.2 浮层样式（结论横幅 + 行式指标卡片） */
+
+#kuaicha-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 340px;
+  max-height: 82vh;
+  overflow-y: auto;
+  z-index: 2147483000;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  font: 13px/1.55 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f2937;
+}
+
+#kuaicha-panel .kp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#kuaicha-panel .kp-logo { font-weight: 600; letter-spacing: 0.5px; }
+#kuaicha-panel .kp-close {
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.8;
+}
+#kuaicha-panel .kp-close:hover { opacity: 1; }
+
+/* —— 结论横幅 —— */
+#kuaicha-panel .kp-conclusion {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3f4f6;
+}
+#kuaicha-panel .kp-conclusion-level {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+#kuaicha-panel .kp-conclusion-summary {
+  font-size: 12px;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+#kuaicha-panel .kp-conclusion-company {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* —— 指标行 —— */
+#kuaicha-panel .kp-rows {
+  padding: 6px 0;
+}
+#kuaicha-panel .kp-row {
+  padding: 8px 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+#kuaicha-panel .kp-row:last-child { border-bottom: none; }
+#kuaicha-panel .kp-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#kuaicha-panel .kp-row-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+#kuaicha-panel .kp-row-value {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #111827;
+  font-weight: 600;
+  word-break: break-all;
+}
+#kuaicha-panel .kp-row-tip {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* —— 行内小色块 —— */
+#kuaicha-panel .kp-badge {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+#kuaicha-panel .kp-ok      { background: #ecfdf5; color: #16a34a; }
+#kuaicha-panel .kp-warn    { background: #fffbeb; color: #d97706; }
+#kuaicha-panel .kp-bad     { background: #fef2f2; color: #dc2626; }
+#kuaicha-panel .kp-unknown { background: #f3f4f6; color: #6b7280; }
+
+/* —— 底部免责 —— */
+#kuaicha-panel .kp-foot {
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #9ca3af;
+  border-top: 1px solid #f3f4f6;
+  background: #fafafa;
+}
+
+/* —— 语境提醒区 —— */
+#kuaicha-panel .kp-context {
+  background: #f8fafc;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 14px;
+}
+
+/* —— 交叉核对区（BOSS vs 天眼查） —— */
+#kuaicha-panel .kp-cross {
+  background: #eef2ff;
+  border-top: 1px solid #e0e7ff;
+  padding: 10px 14px;
+}
+#kuaicha-panel .kp-cross .kp-section-title {
+  color: #3730a3;
+  margin-bottom: 6px;
+}
+#kuaicha-panel .kp-cross ul {
+  margin: 0;
+  padding-left: 18px;
+}
+#kuaicha-panel .kp-cross li {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#kuaicha-panel .kp-x-bad  { color: #b91c1c; }
+#kuaicha-panel .kp-x-warn { color: #b45309; }
+#kuaicha-panel .kp-x-info { color: #4b5563; }
+#kuaicha-panel .kp-cross-clean {
+  font-size: 12px;
+  color: #1d4ed8;
+}
+
+/* —— JD-工商一致性评分区块 —— */
+#kuaicha-panel .kp-score-band {
+  background: #f8fafc;
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+#kuaicha-panel .kp-score-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#kuaicha-panel .kp-score-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+#kuaicha-panel .kp-score-num small {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+#kuaicha-panel .kp-score-level {
+  font-size: 15px;
+  font-weight: 600;
+}
+#kuaicha-panel .kp-score-desc {
+  font-size: 12px;
+  margin: 4px 0 8px 0;
+  opacity: 0.85;
+}
+#kuaicha-panel .kp-score-dims {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+#kuaicha-panel .kp-cross .kp-evidence {
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+#kuaicha-panel .kp-cross-debug {
+  background: #fef3c7;
+  border: 1px dashed #f59e0b;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #92400e;
+}
+#kuaicha-panel .kp-context .kp-section-title {
+  color: #334155;
+  margin-bottom: 6px;
+}
+#kuaicha-panel .kp-context ul {
+  margin: 0;
+  padding-left: 18px;
+}
+#kuaicha-panel .kp-context li {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+}
+#kuaicha-panel .kp-context b {
+  color: #1e293b;
+}
+
+/* —— 登录墙提示 —— */
+#kuaicha-panel .kp-login {
+  padding: 20px 16px;
+  text-align: center;
+}
+#kuaicha-panel .kp-login-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #dc2626;
+  margin-bottom: 6px;
+}
+#kuaicha-panel .kp-login-tip {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* —— 加载中浮层 —— */
+#kuaicha-panel .kp-loading {
+  padding: 30px 20px;
+  text-align: center;
+}
+#kuaicha-panel .kp-loading-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 10px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: kp-spin 0.8s linear infinite;
+}
+#kuaicha-panel .kp-loading-text {
+  font-size: 13px;
+  color: #6b7280;
+}
+@keyframes kp-spin {
+  to { transform: rotate(360deg); }
+}

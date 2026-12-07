@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "企业快查",
+  "version": "1.6.2",
+  "description": "在 BOSS直聘职位页自动检测岗位可疑信号（薪资异常宽/招转培话术），右键选中公司名一键跳转天眼查，浮层交叉对比招聘页与天眼查数据，提示求职者辨别空壳/培训机构/外包。仅做信息提示，不修改任何站点内容。",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.tianyancha.com/*",
+    "https://*.tianyancha.com/*",
+    "https://www.zhipin.com/*",
+    "https://*.zhipin.com/*",
+    "https://www.zhaopin.com/*",
+    "https://*.zhaopin.com/*",
+    "https://www.liepin.com/*",
+    "https://*.liepin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "企业快查",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tianyancha.com/*",
+        "https://*.tianyancha.com/*"
+      ],
+      "js": ["content/tianyancha.js"],
+      "css": ["content/panel.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.zhipin.com/job_detail/*",
+        "https://*.zhipin.com/job_detail/*",
+        "https://zhipin.com/job_detail/*",
+        "https://www.zhipin.com/web/geek/jobs*",
+        "https://*.zhipin.com/web/geek/jobs*",
+        "https://zhipin.com/web/geek/jobs*"
+      ],
+      "js": ["content/boss.js"],
+      "css": ["content/boss.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
